@@ -2,7 +2,7 @@
 
 **Branch**: `codex/005-roteiro-dia-horario` | **Data**: 2026-11-13 | **Spec**: [005](spec.md)
 
-**Status**: planejamento concluído; escopo aprovado por Gabriel em 2026-11-13. Implementação não iniciada nem autorizada por este comando.
+**Status**: planejamento concluído; escopo aprovado por Gabriel em 2026-11-13. Tarefas geradas em [tasks.md](tasks.md). Implementação não iniciada.
 
 ## Resumo
 
@@ -56,7 +56,7 @@ specs/005-roteiro-dia-horario/
 └── checklists/requirements.md
 ```
 
-`tasks.md` será gerado somente por `$speckit-tasks`.
+`tasks.md` foi gerado por `$speckit-tasks` em 2026-11-13; contém a ordem de execução e dependências, sem tarefas executadas.
 
 ### Arquivos previstos na implementação
 

@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-11-13
 
-**Status**: Pronta — escopo aprovado por Gabriel em 2026-11-13; plano técnico concluído. Implementação não iniciada.
+**Status**: Pronta — escopo aprovado por Gabriel em 2026-11-13; plano técnico e tarefas definidos. Implementação não iniciada.
 
 **Aprovação**: registrada pelo comando `$speckit-plan` em 2026-11-13, com orientação explícita para não implementar nesta etapa.
 
@@ -115,4 +115,4 @@ A edição existente permite reorganizar os passeios, mantendo explícito o impa
 - Viagens próximas, em andamento e concluídas mantêm as permissões atuais, sem bloqueio adicional por data.
 - Dependências: acesso à viagem, passeios, edição com controle de conflitos, votação, confirmação e orçamento existentes. Referências: [MVP](../../docs/mvp.md), [edição](../../docs/specs/001-edicao-de-passeios.md), [modais](../../docs/specs/002-navegacao-e-modais-de-passeios.md) e [orçamento](../004-orcamento-estimado/spec.md).
 - Fora do escopo: arrastar e soltar, edição em lote, otimização de roteiro, mapas, deslocamentos, alertas de conflito, notificações, exportação ou sincronização de calendário, IA, reservas e conversão de fusos.
-- Não exige contratação de serviços. Plano técnico, tarefas, implementação e homologação são etapas posteriores; esta spec não comprova entrega.
+- Não exige contratação de serviços. Plano técnico e tarefas estão definidos; implementação e homologação permanecem pendentes. Esta spec não comprova entrega.

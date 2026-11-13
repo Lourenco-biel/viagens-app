@@ -35,4 +35,4 @@ As marcações representam revisão documental, não aprovação de Gabriel nem 
 
 - O código já possui dia obrigatório, horário opcional e agrupamento. A spec evolui a navegação e separação por estado, sem criar um segundo cadastro de programação.
 - A proposta preserva a reabertura de votação ao mudar dia ou horário e o orçamento global da viagem.
-- Revisão documental concluída. Escopo aprovado por Gabriel em 2026-11-13 e plano técnico criado por `$speckit-plan`. Próxima etapa: gerar tarefas com `$speckit-tasks`; implementação não iniciada.
+- Revisão documental concluída. Escopo aprovado por Gabriel em 2026-11-13; plano técnico e tarefas gerados. Próxima etapa recomendada: `$speckit-analyze` para conferir consistência entre os artefatos; implementação não iniciada.
