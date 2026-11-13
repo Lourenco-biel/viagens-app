@@ -4,7 +4,9 @@
 
 **Criada em**: 2026-11-13
 
-**Status**: Rascunho — revisão documental concluída; aguardando validação de Gabriel. Implementação não iniciada.
+**Status**: Pronta — escopo aprovado por Gabriel em 2026-11-13; plano técnico concluído. Implementação não iniciada.
+
+**Aprovação**: registrada pelo comando `$speckit-plan` em 2026-11-13, com orientação explícita para não implementar nesta etapa.
 
 **Solicitação**: Organizar os passeios da viagem em uma programação por dia e horário.
 
@@ -107,7 +109,7 @@ A edição existente permite reorganizar os passeios, mantendo explícito o impa
 
 ## Premissas e limites
 
-- A proposta assume duas visualizações no detalhe da viagem, sem nova página de calendário. Essa organização deve ser validada por Gabriel antes da implementação.
+- Duas visualizações no detalhe da viagem, sem nova página de calendário; organização aprovada com o escopo em 2026-11-13.
 - Dia permanece obrigatório; “Sem dia definido”, duração e horário de término ficam fora desta entrega.
 - Criação e edição continuam em modal. Remarcar não cria exceção à regra de reiniciar votos e reabrir confirmados.
 - Viagens próximas, em andamento e concluídas mantêm as permissões atuais, sem bloqueio adicional por data.
