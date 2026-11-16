@@ -15,7 +15,9 @@ export function TripCostSummary({
     <section aria-label="Resumo de custos" className="min-w-0 space-y-4 rounded-xl bg-muted p-4">
       <div>
         <h3 className="font-semibold">Resumo de custos</h3>
-        <p className="text-sm text-muted-foreground">Estimativas por pessoa · somente passeios</p>
+        <p className="text-sm text-muted-foreground">
+          Viagem inteira · estimativas por pessoa · somente passeios
+        </p>
       </div>
       <dl className="grid min-w-0 gap-4 sm:grid-cols-2">
         <div className="min-w-0">

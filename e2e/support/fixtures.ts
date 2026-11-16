@@ -82,7 +82,7 @@ export async function mockApi(page: Page, initial: TripDetail[] = [structuredClo
       case "AddActivity":
         trip.activities.push({
           ...v.input,
-          id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          id: crypto.randomUUID(),
           status: "proposed",
           createdBy: user.id,
           votes: 0,

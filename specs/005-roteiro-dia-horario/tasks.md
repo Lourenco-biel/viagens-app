@@ -1,9 +1,9 @@
 # Tarefas — Roteiro por dia e horário
 
 **Criadas em**: 2026-11-13
-**Atualizadas em**: 2026-11-16 — dependência de foco I1 corrigida; nenhuma tarefa de implementação executada.
+**Atualizadas em**: 2026-11-16 — implementação em andamento; dependência de foco I1 preservada.
 **Branch**: `codex/005-roteiro-dia-horario`
-**Status**: 0/27 tarefas executadas. Escopo aprovado; tarefas geradas para revisão, sem implementação iniciada.
+**Status**: 11/27 tarefas executadas. Implementação autorizada por Gabriel em 2026-11-16; validações em andamento.
 
 **Entradas**: [spec](spec.md), [plano](plan.md), [pesquisa](research.md), [dados](data-model.md), [interface](contracts/interface.md), [GraphQL](contracts/graphql.md) e [validação](quickstart.md).
 
@@ -15,15 +15,15 @@
 
 **Objetivo**: confirmar o ambiente e preparar dados de teste sem recriar a infraestrutura existente.
 
-- [ ] T001 Conferir `AGENTS.md`, `.specify/memory/constitution.md`, `package.json`, `playwright.config.ts` e a documentação instalada indicada no plano; registrar ambiente, branch e precondições em `specs/005-roteiro-dia-horario/quickstart.md`, sem expor segredos ou instalar novas dependências.
-- [ ] T002 Preparar cenários de viagem com três dias, sugestões, confirmados, horários iguais/ausentes e orçamento em `e2e/support/fixtures.ts`; preservar fixtures existentes e garantir identificadores distintos quando o cenário cria mais de um passeio, sem ampliar as regras simuladas além dos fluxos testados.
+- [X] T001 Conferir `AGENTS.md`, `.specify/memory/constitution.md`, `package.json`, `playwright.config.ts` e a documentação instalada indicada no plano; registrar ambiente, branch e precondições em `specs/005-roteiro-dia-horario/quickstart.md`, sem expor segredos ou instalar novas dependências.
+- [X] T002 Preparar cenários de viagem com três dias, sugestões, confirmados, horários iguais/ausentes e orçamento em `e2e/support/fixtures.ts`; preservar fixtures existentes e garantir identificadores distintos quando o cenário cria mais de um passeio, sem ampliar as regras simuladas além dos fluxos testados.
 
 ## Fase 2 — Fundamentos compartilhados
 
 **Objetivo**: estabelecer as regras puras usadas pelas três histórias. Concluir antes de integrar a interface.
 
-- [ ] T003 Escrever testes de calendário, ajuste da seleção, filtro e ordenação em `src/features/trips/lib/itinerary.test.ts`: período inclusivo, viagem de um dia, intervalo longo, mudança de período, bissexto, viradas de mês/ano, datas inválidas, `00:00`, `23:59`, empate por `id`, `null` ao final e array original intacto; verificar falha pela ausência do comportamento antes de implementá-lo.
-- [ ] T004 Implementar as funções puras em `src/features/trips/lib/itinerary.ts`, atendendo T003 e preservando os contratos: “String `YYYY-MM-DD`”, “`program` ou `suggestions`”, “Dia válido dentro da viagem; horário `HH:mm` ou `null`; identidade e autoria preservadas” e “horário crescente, `null` ao final e `id` crescente como desempate”; usar UTC somente na aritmética/labels e não materializar todos os dias do período nem mutar dados recebidos.
+- [X] T003 Escrever testes de calendário, ajuste da seleção, filtro e ordenação em `src/features/trips/lib/itinerary.test.ts`: período inclusivo, viagem de um dia, intervalo longo, mudança de período, bissexto, viradas de mês/ano, datas inválidas, `00:00`, `23:59`, empate por `id`, `null` ao final e array original intacto; verificar falha pela ausência do comportamento antes de implementá-lo.
+- [X] T004 Implementar as funções puras em `src/features/trips/lib/itinerary.ts`, atendendo T003 e preservando os contratos: “String `YYYY-MM-DD`”, “`program` ou `suggestions`”, “Dia válido dentro da viagem; horário `HH:mm` ou `null`; identidade e autoria preservadas” e “horário crescente, `null` ao final e `id` crescente como desempate”; usar UTC somente na aritmética/labels e não materializar todos os dias do período nem mutar dados recebidos.
 
 **Marco**: utilitários verificáveis sem React, Apollo, banco novo ou conversão de horário do passeio.
 
@@ -35,16 +35,16 @@
 
 ### Testes
 
-- [ ] T005 [US1] Criar os cenários de consulta em `e2e/itinerary.spec.ts`: primeiro dia/programação, anterior/próximo e limites, seleção direta válida/inválida, dia vazio, viagem de um dia e intervalo longo, ordenação, contagens, recarga, troca de viagem, fusos distintos e viewport de 360 px; verificar a falha esperada antes de integrar os novos controles.
+- [X] T005 [US1] Criar os cenários de consulta em `e2e/itinerary.spec.ts`: primeiro dia/programação, anterior/próximo e limites, seleção direta válida/inválida, dia vazio, viagem de um dia e intervalo longo, ordenação, contagens, recarga, troca de viagem, fusos distintos e viewport de 360 px; verificar a falha esperada antes de integrar os novos controles.
 
 ### Implementação
 
-- [ ] T006 [P] [US1] Criar `src/features/trips/components/itinerary-navigation.tsx` com `Input` de data, limites, anterior/próximo, “Dia N · data · dia da semana” e grupo de botões “Programação”/“Sugestões” com contagens e `aria-pressed`; manter rascunho inválido separado da seleção, validar ao concluir a edição, sincronizar por navegação e garantir alvos de 44 px e quebra de linha em 360 px, sem semântica incompleta de tabs.
-- [ ] T007 [P] [US1] Criar `src/features/trips/components/itinerary-day.tsx` como apresentação controlada: título focável estável, lista ordenada com `ActivityCard`, nota “Horários locais dos passeios”, grupo “Horário a definir”, estados vazios de cada visualização e callbacks por passeio; preservar permissões e ações do card, sem mutations ou cópia de regras de autorização.
-- [ ] T008 [US1] Integrar navegação e lista em `src/features/trips/components/itinerary.tsx` e reset por identidade em `src/features/trips/components/trip-details.tsx`: iniciar no primeiro dia/`program`, filtrar por dia/status, preservar seleção em polling/refetch, ajustar dia inválido para o novo início e reiniciar apenas ao trocar de viagem; manter os handlers existentes, o snapshot do editor e a viagem integral enviada a `TripBudget`.
-- [ ] T009 [P] [US1] Uniformizar o texto “Horário a definir” em `src/features/trips/components/activity-card.tsx` e identificar “Viagem inteira” em `src/features/trips/components/trip-cost-summary.tsx`, sem transformar horários ou alterar cálculos de orçamento; a nota “Horários locais dos passeios” fica sob responsabilidade da lista criada em T007.
-- [ ] T010 [P] [US1] Documentar navegação e lista em `src/features/trips/components/itinerary-navigation.stories.tsx` e `src/features/trips/components/itinerary-day.stories.tsx`, cobrindo primeiro/último dia, viagem de um dia, intervalo longo, horários iguais/ausentes, estados vazios e textos longos, com callbacks simulados e sem exigir Apollo.
-- [ ] T011 [US1] Executar os testes de T003/T005 e revisar teclado, foco de navegação, 360 px e ausência de pedidos extras ao trocar seleção; registrar resultados e limites em `specs/005-roteiro-dia-horario/quickstart.md`, incluindo execução do utilitário em `America/Sao_Paulo` e `Pacific/Auckland`.
+- [X] T006 [P] [US1] Criar `src/features/trips/components/itinerary-navigation.tsx` com `Input` de data, limites, anterior/próximo, “Dia N · data · dia da semana” e grupo de botões “Programação”/“Sugestões” com contagens e `aria-pressed`; manter rascunho inválido separado da seleção, validar ao concluir a edição, sincronizar por navegação e garantir alvos de 44 px e quebra de linha em 360 px, sem semântica incompleta de tabs.
+- [X] T007 [P] [US1] Criar `src/features/trips/components/itinerary-day.tsx` como apresentação controlada: título focável estável, lista ordenada com `ActivityCard`, nota “Horários locais dos passeios”, grupo “Horário a definir”, estados vazios de cada visualização e callbacks por passeio; preservar permissões e ações do card, sem mutations ou cópia de regras de autorização.
+- [X] T008 [US1] Integrar navegação e lista em `src/features/trips/components/itinerary.tsx` e reset por identidade em `src/features/trips/components/trip-details.tsx`: iniciar no primeiro dia/`program`, filtrar por dia/status, preservar seleção em polling/refetch, ajustar dia inválido para o novo início e reiniciar apenas ao trocar de viagem; manter os handlers existentes, o snapshot do editor e a viagem integral enviada a `TripBudget`.
+- [X] T009 [P] [US1] Uniformizar o texto “Horário a definir” em `src/features/trips/components/activity-card.tsx` e identificar “Viagem inteira” em `src/features/trips/components/trip-cost-summary.tsx`, sem transformar horários ou alterar cálculos de orçamento; a nota “Horários locais dos passeios” fica sob responsabilidade da lista criada em T007.
+- [X] T010 [P] [US1] Documentar navegação e lista em `src/features/trips/components/itinerary-navigation.stories.tsx` e `src/features/trips/components/itinerary-day.stories.tsx`, cobrindo primeiro/último dia, viagem de um dia, intervalo longo, horários iguais/ausentes, estados vazios e textos longos, com callbacks simulados e sem exigir Apollo.
+- [X] T011 [US1] Executar os testes de T003/T005 e revisar teclado, foco de navegação, 360 px e ausência de pedidos extras ao trocar seleção; registrar resultados e limites em `specs/005-roteiro-dia-horario/quickstart.md`, incluindo execução do utilitário em `America/Sao_Paulo` e `Pacific/Auckland`.
 
 **Marco**: consulta diária demonstrável. US1 é o primeiro incremento de validação, não a conclusão da spec nem autorização de publicação parcial.
 
@@ -171,4 +171,4 @@ Não paralelizar duas tarefas que alterem o mesmo arquivo. Executar os checks pe
 4. Registrar homologação real separadamente e manter pendências visíveis quando faltar evidência.
 5. Criar commits por alteração coerente em Conventional Commits. Os checkpoints não autorizam push ou publicação automaticamente.
 
-**Distribuição**: 27 tarefas — preparação 2, fundamentos 2, US1 7, US2 6, US3 6, validação final 4. Todas permanecem abertas até a execução correspondente.
+**Distribuição**: 27 tarefas — preparação 2, fundamentos 2, US1 7, US2 6, US3 6, validação final 4. Marcar conclusão somente com a execução correspondente.

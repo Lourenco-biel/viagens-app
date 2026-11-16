@@ -109,7 +109,7 @@ export function TripDetails({ id }: { id: string }) {
         {actionError && <ErrorState message={actionError} />}
       </header>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Itinerary trip={trip} viewerId={viewerId} refreshError={refreshError} />
+        <Itinerary key={trip.id} trip={trip} viewerId={viewerId} refreshError={refreshError} />
         <TripMembers trip={trip} viewerId={viewerId} />
       </div>
     </div>

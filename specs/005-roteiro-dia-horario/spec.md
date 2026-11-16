@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-11-13
 
-**Status**: Pronta — escopo aprovado por Gabriel em 2026-11-13; plano técnico e tarefas definidos. Implementação não iniciada.
+**Status**: Em implementação — escopo aprovado em 2026-11-13; implementação autorizada por Gabriel em 2026-11-16 via `$speckit-implement`. Validação em andamento.
 
 **Aprovação**: registrada pelo comando `$speckit-plan` em 2026-11-13, com orientação explícita para não implementar nesta etapa.
 

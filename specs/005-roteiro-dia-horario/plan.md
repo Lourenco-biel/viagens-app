@@ -2,7 +2,7 @@
 
 **Branch**: `codex/005-roteiro-dia-horario` | **Data**: 2026-11-13 | **Spec**: [005](spec.md)
 
-**Status**: planejamento concluído; escopo aprovado por Gabriel em 2026-11-13. Tarefas geradas em [tasks.md](tasks.md). Implementação não iniciada.
+**Status**: planejamento concluído; implementação autorizada por Gabriel em 2026-11-16. Progresso e evidências em [tasks.md](tasks.md) e [quickstart.md](quickstart.md).
 
 ## Resumo
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { useApolloClient, useMutation } from "@apollo/client/react";
 import { CombinedGraphQLErrors } from "@apollo/client/errors";
 import { Plus } from "lucide-react";
@@ -17,8 +17,9 @@ import {
 import type { TripDetail } from "../model/trip-detail";
 import type { Activity } from "../model/activity";
 import { ActivityDialog } from "./activity-dialog";
-import { ActivityCard } from "./activity-card";
-import { formatTripDate } from "../lib/format-trip-date";
+import { ItineraryNavigation } from "./itinerary-navigation";
+import { ItineraryDay } from "./itinerary-day";
+import { activitiesForDay, resolveDay, type ItineraryView } from "../lib/itinerary";
 import { sameActivityValues } from "../lib/activity-values";
 import { errorMessage } from "@/lib/graphql/error-message";
 import { TripBudget } from "./trip-budget";
@@ -42,13 +43,14 @@ export function Itinerary({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [selectedDay, setSelectedDay] = useState(trip.startDate);
+  const [view, setView] = useState<ItineraryView>("program");
+  const day = resolveDay(selectedDay, trip.startDate, trip.endDate);
+  if (day !== selectedDay) setSelectedDay(day);
   const editing = editor?.activity;
-  const activities = [...trip.activities].sort(
-    (a, b) =>
-      a.day.localeCompare(b.day) ||
-      (a.startTime ?? "99:99").localeCompare(b.startTime ?? "99:99") ||
-      a.id.localeCompare(b.id),
-  );
+  const program = activitiesForDay(trip.activities, day, "program");
+  const suggestions = activitiesForDay(trip.activities, day, "suggestions");
+  const activities = view === "program" ? program : suggestions;
 
   async function run(action: () => Promise<unknown>) {
     setPending(true);
@@ -89,38 +91,37 @@ export function Itinerary({
         </Button>
       </div>
       <TripBudget trip={trip} refreshError={refreshError} />
+      <ItineraryNavigation
+        startDate={trip.startDate}
+        endDate={trip.endDate}
+        day={day}
+        view={view}
+        counts={{ program: program.length, suggestions: suggestions.length }}
+        disabled={pending || Boolean(editor)}
+        onDayChange={setSelectedDay}
+        onViewChange={setView}
+      />
       {error && <ErrorState message={error} />}
       {message && (
         <p role="status" className="text-sm text-primary">
           {message}
         </p>
       )}
-      {!activities.length && (
-        <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
-          O roteiro começa com uma ideia. Use “Sugerir passeio” para adicionar a primeira.
-        </p>
-      )}
-      {activities.map((a, index) => (
-        <Fragment key={a.id}>
-          {activities[index - 1]?.day !== a.day && (
-            <h3 className="font-semibold">
-              <time dateTime={a.day}>{formatTripDate(a.day)}</time>
-            </h3>
-          )}
-          <ActivityCard
-            activity={a}
-            isOwner={trip.isOwner}
-            viewerId={viewerId}
-            disabled={pending || Boolean(editor)}
-            onEdit={() => openEditor(a)}
-            onVote={() => run(() => vote({ variables: { id: a.id, voted: !a.votedByMe } }))}
-            onConfirm={() =>
-              run(() => confirm({ variables: { id: a.id, confirmed: a.status !== "confirmed" } }))
-            }
-            onRemove={() => run(() => remove({ variables: { id: a.id } }))}
-          />
-        </Fragment>
-      ))}
+      <ItineraryDay
+        startDate={trip.startDate}
+        day={day}
+        view={view}
+        activities={activities}
+        isOwner={trip.isOwner}
+        viewerId={viewerId}
+        disabled={pending || Boolean(editor)}
+        onEdit={openEditor}
+        onVote={(a) => run(() => vote({ variables: { id: a.id, voted: !a.votedByMe } }))}
+        onConfirm={(a) =>
+          run(() => confirm({ variables: { id: a.id, confirmed: a.status !== "confirmed" } }))
+        }
+        onRemove={(a) => run(() => remove({ variables: { id: a.id } }))}
+      />
       {editor && (
         <ActivityDialog
           activity={editing}

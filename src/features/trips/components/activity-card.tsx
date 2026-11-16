@@ -35,7 +35,7 @@ export function ActivityCard({
           </span>
           <h4 className="text-lg font-semibold break-words">{a.title}</h4>
           <p className="text-sm text-muted-foreground break-words">
-            {a.startTime ?? "Horário a combinar"}
+            {a.startTime ?? "Horário a definir"}
             {a.location ? " · " + a.location : ""}
           </p>
         </div>
