@@ -124,7 +124,7 @@ export function ActivityForm({
       }
       noValidate
       aria-label={editing ? "Editar passeio" : "Sugerir passeio"}
-      className="space-y-4"
+      className="space-y-4 [&_button]:min-h-11 [&_input]:min-h-11"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         {fields.map((field) => (

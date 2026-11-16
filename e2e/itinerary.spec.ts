@@ -251,10 +251,18 @@ test("consulta dias, ordena horários e mantém orçamento global sem novas cons
   await expect(page.getByLabel("Dia do roteiro", { exact: true })).toHaveValue("2026-12-10");
 });
 
-test("seleção direta valida datas e funciona em 360 px e por teclado", async ({ page }) => {
+test("seleção direta valida datas e funciona em 360 px e por teclado", async ({
+  page,
+}, testInfo) => {
   await page.setViewportSize({ width: 360, height: 760 });
   await mockApi(page, [dailyTrip]);
   await page.goto(`/viagens/${tripId}`);
+  const controls = page.getByRole("region", { name: "Roteiro", exact: true }).getByRole("button");
+  await expect(controls.first()).toBeVisible();
+  for (const control of await controls.all()) {
+    expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  await page.screenshot({ path: testInfo.outputPath("roteiro-360.png"), fullPage: true });
   const day = page.getByLabel("Dia do roteiro", { exact: true });
   await day.fill("2026-12-12");
   await day.press("Tab");

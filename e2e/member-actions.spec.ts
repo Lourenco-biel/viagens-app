@@ -89,6 +89,8 @@ test("menu remove pelo identificador, mantém sugestões e confirma antes de exc
   await expect(members.getByRole("heading")).toHaveText("Participantes (2)");
   await expect(members.getByRole("heading")).toBeFocused();
   await expect(members.getByRole("status")).toHaveText("Participante removido.");
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await expect(page.getByRole("heading", { name: "Museu", exact: true })).toBeVisible();
   await expect(page.getByText("0 votos", { exact: true })).toBeVisible();
 });
