@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-11-13
 
-**Status**: Em implementação — escopo aprovado em 2026-11-13; implementação autorizada por Gabriel em 2026-11-16 via `$speckit-implement`. Validação em andamento.
+**Status**: Em validação — implementação e checks locais concluídos em 2026-11-16. Homologação com duas contas no Supabase pendente; evidências em [quickstart.md](quickstart.md). Sem push ou publicação nesta etapa.
 
 **Aprovação**: registrada pelo comando `$speckit-plan` em 2026-11-13, com orientação explícita para não implementar nesta etapa.
 

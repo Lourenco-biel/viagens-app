@@ -1,6 +1,6 @@
 # Validação — Roteiro por dia e horário
 
-**Estado em 2026-11-16**: implementação autorizada e em andamento. Resultados estão no registro de execução ao final; os passos deste guia não representam testes concluídos por si só.
+**Estado em 2026-11-16**: implementação e checks locais concluídos; homologação real pendente (T026), seguida do fechamento documental (T027). Resultados estão no registro de execução ao final; os passos deste guia não representam testes concluídos por si só.
 
 ## 1. Ambiente
 
@@ -110,3 +110,30 @@ Atualizar `docs/mvp.md` apenas quando as regras de interface estiverem implement
 - T012–T017: criação inicialmente falhou pela data inicial incorreta. Após implementação, os 4 testes de criação/falha passaram em desktop/mobile. Voto, confirmação, reabertura, remoção e orçamento global mantêm o fluxo; 14 cenários únicos passaram, incluindo os 6 de modal existentes. Persistência aferida apenas no mock.
 - Uma execução concorrente acidental do runner interrompeu a coleta de um trace; a execução sequencial seguinte passou nos 8 cenários de modal/orçamento. Não houve falha funcional nesse caso.
 - T018–T023: testes de mudança de dia e origem removida falharam antes da implementação. O retorno de foco precisou aguardar o commit do React, pois o modal resolve seu destino antes de reabilitar os controles. Após o ajuste, 44 testes de roteiro, edição e modal passaram nos projetos desktop/mobile. Incluem no-op, custo/votos, conflito, atualização de período, rascunho, perda de acesso e foco após remoção recebida por polling.
+- Regressão parcial: Jest 108/108 e banco PGlite 21/21, incluindo os 9 testes de edição; lint e typecheck aprovados. Banco simulado não comprova homologação remota.
+- Revisão de interface: controles do roteiro e formulário ajustados para 44 px. Captura de 360 px revisada: navegação, contagens, custos globais e cards sem overflow; ordenação e ausência de horário legíveis. Captura do modal desktop revisada; testes cobrem foco, descarte e viewport baixo.
+- Gabriel confirmou disponibilidade para homologar com duas contas no app local após os checks. T026 continua pendente até o relato dessa execução; nenhuma credencial foi solicitada.
+- T024: execução completa de E2E teve 136 aprovações, 3 falhas e 1 skip. Duas falhas eram do mesmo teste antigo de participantes, que precisava selecionar dia/sugestões; a terceira foi timeout de 5 segundos aguardando o modal de convite após login. Após ajustar somente o teste de participantes e tornar explícita a espera do controle antes de medir 44 px, os 6 cenários afetados passaram em desktop/mobile. Login passou sem mudança de código ou timeout. Resultado agregado: 139 cenários únicos aprovados e 1 skip preexistente de nova aba em mobile; não foi uma execução única sem falhas.
+- `npm run build` aprovado. `npm run build-storybook` aprovado, com avisos de diretivas `use client` nas dependências e tamanho dos chunks do Storybook; não houve erro de build.
+- T025: contratos GraphQL, serviço, provider Apollo, dependências e migrações permaneceram sem alterações. Orçamento recebe a viagem integral. Seleção é estado local; nenhum novo serviço, store ou mecanismo de persistência.
+- Hooks: `.specify/extensions.yml` ausente; nenhum `after_implement` registrado.
+
+## Revisão de cobertura
+
+| Requisitos / critérios | Evidência local | Limite |
+| --- | --- | --- |
+| FR-001–FR-004; SC-001 | Utilitário e E2E de calendário, filtros, contagens, limites, recarga e troca de viagem | Dados simulados |
+| FR-007, FR-016; SC-002 | Ordenação, nulos, datas inválidas, bissexto e execuções em São Paulo/Auckland | Sem conversão de horários |
+| FR-005, FR-006, FR-009, FR-010, FR-013; SC-003 | Criação, edição, no-op, votação, confirmação, remoção e polling | Atualização entre contas reais pendente |
+| FR-008, FR-014; SC-004 | Jest do serviço, 21 testes de banco e E2E de permissões, conflitos, rascunhos e revogação | Supabase remoto pendente |
+| FR-011, FR-012; SC-005 | Orçamento global, reconfirmação, no-op, ausência de requests na navegação e entrada imutável | Preservação de viagens reais será homologada |
+| FR-015; SC-006 | Desktop/mobile, 360 px, teclado, foco, modal baixo e controles de 44 px | Revisão visual local; não comprova publicação |
+
+## Versionamento e próximo passo
+
+- `782b7a1`: navegação diária, listas e ordenação.
+- `dbecce9`: criação no dia selecionado e transições de status.
+- `72fb5af`: edição, seleção e recuperação de foco.
+- `4d0a145`: acessibilidade de 44 px e regressão de participantes.
+- Branch local: `codex/005-roteiro-dia-horario`. Nenhum push ou deploy executado.
+- Executar a seção 5 com duas contas e dados descartáveis. Somente após evidência real marcar T026, fechar T027 e atualizar as regras vigentes em `docs/mvp.md`.

@@ -1,9 +1,9 @@
 # Tarefas — Roteiro por dia e horário
 
 **Criadas em**: 2026-11-13
-**Atualizadas em**: 2026-11-16 — implementação em andamento; dependência de foco I1 preservada.
+**Atualizadas em**: 2026-11-16 — checks locais concluídos; homologação real pendente.
 **Branch**: `codex/005-roteiro-dia-horario`
-**Status**: 23/27 tarefas executadas. Implementação autorizada por Gabriel em 2026-11-16; validações em andamento.
+**Status**: 25/27 tarefas executadas. Implementação e checks locais concluídos; T026 aguarda homologação de Gabriel com duas contas e T027 depende desse resultado.
 
 **Entradas**: [spec](spec.md), [plano](plan.md), [pesquisa](research.md), [dados](data-model.md), [interface](contracts/interface.md), [GraphQL](contracts/graphql.md) e [validação](quickstart.md).
 
@@ -90,8 +90,8 @@
 
 ## Fase 6 — Regressão e entrega verificável
 
-- [ ] T024 Executar sequencialmente os checks de `specs/005-roteiro-dia-horario/quickstart.md`: Jest, `tests/activity-editing.test.mjs`, demais testes de banco via `npm run test:db`, lint, tipos, E2E completo, builds da aplicação e Storybook; revisar visualmente teclado/360 px e registrar comandos, resultados e limitações no guia, corrigindo falhas sem enfraquecer assertions.
-- [ ] T025 Conferir a cobertura de FR-001–FR-016 e SC-001–SC-006 em `specs/005-roteiro-dia-horario/tasks.md` e registrar a revisão em `specs/005-roteiro-dia-horario/quickstart.md`; verificar preservação dos contratos em `src/features/trips/graphql/documents.ts`, `src/features/trips/server/trip-service.ts` e `src/lib/graphql/provider.tsx`, ausência de nova persistência e inexistência de cálculos sobre a lista filtrada; se houver lacuna, corrigi-la e repetir somente os checks afetados.
+- [X] T024 Executar sequencialmente os checks de `specs/005-roteiro-dia-horario/quickstart.md`: Jest, `tests/activity-editing.test.mjs`, demais testes de banco via `npm run test:db`, lint, tipos, E2E completo, builds da aplicação e Storybook; revisar visualmente teclado/360 px e registrar comandos, resultados e limitações no guia, corrigindo falhas sem enfraquecer assertions.
+- [X] T025 Conferir a cobertura de FR-001–FR-016 e SC-001–SC-006 em `specs/005-roteiro-dia-horario/tasks.md` e registrar a revisão em `specs/005-roteiro-dia-horario/quickstart.md`; verificar preservação dos contratos em `src/features/trips/graphql/documents.ts`, `src/features/trips/server/trip-service.ts` e `src/lib/graphql/provider.tsx`, ausência de nova persistência e inexistência de cálculos sobre a lista filtrada; se houver lacuna, corrigi-la e repetir somente os checks afetados.
 - [ ] T026 Executar a homologação real descrita em `specs/005-roteiro-dia-horario/quickstart.md` em ambiente autorizado com duas contas e dados descartáveis: persistência, atualização entre sessões, votos/orçamento após edição, permissões e retirada de acesso, redução de período e preservação de viagens existentes; registrar evidências sem tokens e manter esta tarefa pendente se faltar acesso ou comprovação real.
 - [ ] T027 Atualizar `docs/mvp.md`, `docs/specs/README.md`, `specs/005-roteiro-dia-horario/spec.md`, `specs/005-roteiro-dia-horario/plan.md` e `specs/005-roteiro-dia-horario/quickstart.md` com as regras entregues e o estado comprovado, após T026; separar implementação, checks, homologação, commits, push e publicação, sem declarar ou executar deploy por inferência desta lista.
 

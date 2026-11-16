@@ -2,7 +2,7 @@
 
 **Branch**: `codex/005-roteiro-dia-horario` | **Data**: 2026-11-13 | **Spec**: [005](spec.md)
 
-**Status**: planejamento concluído; implementação autorizada por Gabriel em 2026-11-16. Progresso e evidências em [tasks.md](tasks.md) e [quickstart.md](quickstart.md).
+**Status**: implementação e checks locais concluídos em 2026-11-16; homologação com Supabase real pendente. Progresso e evidências em [tasks.md](tasks.md) e [quickstart.md](quickstart.md). T027 aguarda T026 para fechamento da documentação do produto.
 
 ## Resumo
 
