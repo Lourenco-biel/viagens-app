@@ -1,6 +1,7 @@
 # Tarefas — Roteiro por dia e horário
 
 **Criadas em**: 2026-11-13
+**Atualizadas em**: 2026-11-16 — dependência de foco I1 corrigida; nenhuma tarefa de implementação executada.
 **Branch**: `codex/005-roteiro-dia-horario`
 **Status**: 0/27 tarefas executadas. Escopo aprovado; tarefas geradas para revisão, sem implementação iniciada.
 
@@ -79,8 +80,8 @@
 
 ### Implementação
 
-- [ ] T019 [P] [US3] Ajustar o fluxo de edição em `src/features/trips/components/itinerary.tsx`: manter snapshot e `expectedVersion`, usar `sameActivityValues` para distinguir no-op, selecionar dia salvo/`suggestions` apenas após edição efetiva bem-sucedida e nunca substituir o formulário pelo passeio vivo recebido em polling; preservar validações/transações atuais e não repetir gravações automaticamente após falha ambígua.
-- [ ] T020 [P] [US3] Ajustar o retorno de foco em `src/features/trips/components/activity-dialog.tsx` para aceitar fallback do orquestrador: origem se montada/habilitada, senão título da visualização ativa; manter compatibilidade com outros consumidores, confirmação de impacto/descarte, carregamento explícito e bloqueio de fechamento durante envio; integrar o destino fornecido por T019 sem substituir o snapshot.
+- [ ] T019 [US3] Ajustar o fluxo de edição em `src/features/trips/components/itinerary.tsx`: manter snapshot e `expectedVersion`, usar `sameActivityValues` para distinguir no-op, selecionar dia salvo/`suggestions` apenas após edição efetiva bem-sucedida e nunca substituir o formulário pelo passeio vivo recebido em polling; preparar o destino de foco que resolve o título da visualização ativa após a nova seleção renderizar, para integração em T020; preservar validações/transações atuais e não repetir gravações automaticamente após falha ambígua.
+- [ ] T020 [US3] Após T019, ajustar o retorno de foco em `src/features/trips/components/activity-dialog.tsx` e conectar o destino preparado pelo orquestrador em `src/features/trips/components/itinerary.tsx`: origem se montada/habilitada, senão título da visualização ativa; manter compatibilidade com outros consumidores, confirmação de impacto/descarte, carregamento explícito e bloqueio de fechamento durante envio, sem substituir o snapshot.
 - [ ] T021 [P] [US3] Ampliar `src/features/trips/components/activity-dialog.stories.tsx` para edição em outro dia, origem removida e fallback de foco, preservando estados de falha, envio e conflito; não apresentar a story como prova de integração com mutations.
 - [ ] T022 [P] [US3] Ajustar expectativas de foco em `e2e/activity-dialog.spec.ts` e `e2e/edit-activity.spec.ts` e completar em `e2e/itinerary.spec.ts` os casos de card focado removido por atualização, foco mantido quando outro controle está ativo, descartes e ausência de dados reaparecendo após acesso negado; preservar a cobertura antiga com o novo contrato de interface.
 - [ ] T023 [US3] Executar os cenários de edição, conflito, polling e foco das tarefas T018/T022 e registrar resultados em `specs/005-roteiro-dia-horario/quickstart.md`, comprovando reabertura e remoção do custo confirmado após edição, restauração após reconfirmação e no-op sem efeitos.
@@ -129,7 +130,8 @@ As histórias têm cenários de aceite independentes, mas compartilham a interfa
 | T016 | T014, T015 |
 | T017 | T016 |
 | T018 | T017 |
-| T019, T020 | T018 |
+| T019 | T018 |
+| T020 | T019 |
 | T021, T022 | T019, T020 |
 | T023 | T021, T022 |
 | T024 | T023 |
@@ -143,7 +145,7 @@ Testes novos devem demonstrar a falha relevante antes da implementação; erro d
 
 - **US1**: após T005, T006 (navegação), T007 (lista) e T009 (textos nos componentes existentes) editam arquivos diferentes. Após T006/T007, T010 (stories) pode acompanhar T008 (integração), respeitando T009.
 - **US2**: após T013, T014 (orquestração) e T015 (stories do formulário) não compartilham arquivos. T016 espera ambas.
-- **US3**: após T018, T019 (orquestração) e T020 (modal) podem seguir o contrato já definido; depois de ambas, T021 (stories) e T022 (testes de fluxo) não compartilham arquivos.
+- **US3**: executar T019 (preparação do destino na orquestração) e depois T020 (integração com o modal), sem paralelismo entre elas. Após T020, T021 (stories) e T022 (testes de fluxo) podem ocorrer em paralelo, pois não compartilham arquivos.
 
 Não paralelizar duas tarefas que alterem o mesmo arquivo. Executar os checks pesados sequencialmente no WSL. Não há necessidade de paralelismo para concluir esta lista.
 
@@ -159,7 +161,7 @@ Não paralelizar duas tarefas que alterem o mesmo arquivo. Executar os checks pe
 | FR-009, FR-010; SC-003 | T012–T014, T017–T023, T026 |
 | FR-011, FR-012; SC-005 | T008, T009, T012, T016, T019, T023–T026 |
 | FR-013, FR-014; SC-003, SC-004 | T008, T013, T014, T018–T026 |
-| FR-015; SC-006 | T005–T011, T012, T014, T018, T020–T024 |
+| FR-015; SC-006 | T005–T011, T012, T014, T018–T024 |
 
 ## Estratégia de execução
 
