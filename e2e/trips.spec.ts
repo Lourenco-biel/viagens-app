@@ -30,6 +30,7 @@ test("sugere, vota e confirma um passeio", async ({ page }, testInfo) => {
   await activity.getByRole("button", { name: "Retirar voto" }).click();
   await expect(activity.getByText("0 votos", { exact: true })).toBeVisible();
   await activity.getByRole("button", { name: "Confirmar passeio" }).click();
+  await page.getByRole("button", { name: /^Programação/ }).click();
   await expect(activity.getByText("Confirmado", { exact: true })).toBeVisible();
   await expect(page.locator("body")).toHaveJSProperty(
     "scrollWidth",
@@ -38,6 +39,7 @@ test("sugere, vota e confirma um passeio", async ({ page }, testInfo) => {
   await page.screenshot({ path: testInfo.outputPath("roteiro.png"), fullPage: true });
   await expect(activity.getByRole("button", { name: "Votar", exact: true })).toHaveCount(0);
   await activity.getByRole("button", { name: "Reabrir votação" }).click();
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await expect(activity.getByRole("button", { name: "Votar", exact: true })).toBeVisible();
   await activity.getByRole("button", { name: "Remover passeio" }).click();
   await activity.getByRole("button", { name: "Confirmar", exact: true }).click();

@@ -25,6 +25,7 @@ export function ActivityForm({
   endDate,
   onSaveAction,
   initialValues,
+  initialDay,
   confirmSave,
   onCancelAction,
   onReloadAction,
@@ -35,6 +36,7 @@ export function ActivityForm({
   endDate: string;
   onSaveAction: (input: ActivityInput) => Promise<void>;
   initialValues?: ActivityInput;
+  initialDay?: string;
   confirmSave?: () => boolean;
   onCancelAction?: () => void;
   onReloadAction?: () => Promise<void>;
@@ -48,7 +50,7 @@ export function ActivityForm({
     () =>
       initialValues ?? {
         title: "",
-        day: startDate,
+        day: initialDay ?? startDate,
         startTime: null,
         location: "",
         estimatedCost: 0,
@@ -137,15 +139,7 @@ export function ActivityForm({
               required={field.required}
               disabled={pending}
               autoFocus={field.name === "title"}
-              defaultValue={
-                initial
-                  ? (initial[field.name] ?? "")
-                  : field.name === "day"
-                    ? startDate
-                    : field.name === "estimatedCost"
-                      ? 0
-                      : undefined
-              }
+              defaultValue={defaults[field.name] ?? ""}
               min={
                 field.name === "day" ? startDate : field.name === "estimatedCost" ? 0 : undefined
               }

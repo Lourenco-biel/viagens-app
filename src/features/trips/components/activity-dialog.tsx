@@ -19,6 +19,7 @@ export function ActivityDialog({
   currentActivity = activity,
   startDate,
   endDate,
+  initialDay,
   onSaveAction,
   onReloadAction,
   onCloseAction,
@@ -27,6 +28,7 @@ export function ActivityDialog({
   currentActivity?: Activity;
   startDate: string;
   endDate: string;
+  initialDay?: string;
   onSaveAction: (input: ActivityInput) => Promise<void>;
   onReloadAction?: () => Promise<void>;
   onCloseAction: () => void;
@@ -87,6 +89,7 @@ export function ActivityDialog({
         <ActivityForm
           key={activity ? activity.id + ":" + activity.version : "new"}
           initialValues={activity}
+          initialDay={initialDay}
           startDate={startDate}
           endDate={endDate}
           onDirtyChange={setDirty}

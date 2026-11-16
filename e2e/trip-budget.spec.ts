@@ -106,6 +106,8 @@ test("roteiro atualiza comparação e permanece livre acima do limite", async ({
   ]);
   await page.goto("/viagens/" + tripId);
   const comparison = page.getByTestId("budget-comparison");
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   const museum = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "Museu", exact: true }) });
@@ -121,10 +123,13 @@ test("roteiro atualiza comparação e permanece livre acima do limite", async ({
   await expect(park.getByRole("button", { name: "Retirar voto" })).toBeVisible();
   await park.getByRole("button", { name: "Confirmar passeio" }).click();
   await expect(comparison).toHaveText("R$ 20,00 excedidos");
+  await page.getByRole("button", { name: /^Programação/ }).click();
   await park.getByRole("button", { name: "Reabrir votação" }).click();
   await museum.getByRole("button", { name: "Reabrir votação" }).click();
   await expect(comparison).toHaveText("Limite atingido");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await museum.getByRole("button", { name: "Confirmar passeio" }).click();
+  await page.getByRole("button", { name: /^Programação/ }).click();
   for (const cost of ["20", "30"]) {
     await museum.getByRole("button", { name: "Editar passeio" }).click();
     const modal = page.getByRole("dialog");
@@ -134,8 +139,10 @@ test("roteiro atualiza comparação e permanece livre acima do limite", async ({
     await expect(modal).toHaveCount(0);
     await expect(comparison).toHaveText(cost === "20" ? "R$ 20,00 excedidos" : "Limite atingido");
   }
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await museum.getByRole("button", { name: "Confirmar passeio" }).click();
   await expect(comparison).toHaveText("R$ 30,00 excedidos");
+  await page.getByRole("button", { name: /^Programação/ }).click();
   await museum.getByRole("button", { name: "Remover passeio" }).click();
   await museum.getByRole("button", { name: "Confirmar", exact: true }).click();
   await expect(comparison).toHaveText("Limite atingido");

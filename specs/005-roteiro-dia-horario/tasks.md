@@ -3,7 +3,7 @@
 **Criadas em**: 2026-11-13
 **Atualizadas em**: 2026-11-16 — implementação em andamento; dependência de foco I1 preservada.
 **Branch**: `codex/005-roteiro-dia-horario`
-**Status**: 11/27 tarefas executadas. Implementação autorizada por Gabriel em 2026-11-16; validações em andamento.
+**Status**: 17/27 tarefas executadas. Implementação autorizada por Gabriel em 2026-11-16; validações em andamento.
 
 **Entradas**: [spec](spec.md), [plano](plan.md), [pesquisa](research.md), [dados](data-model.md), [interface](contracts/interface.md), [GraphQL](contracts/graphql.md) e [validação](quickstart.md).
 
@@ -56,15 +56,15 @@
 
 ### Testes
 
-- [ ] T012 [US2] Acrescentar cenários em `e2e/itinerary.spec.ts` para criação com dia predefinido e outro dia válido, modo criação correto, fechar sem alterações sem pedir descarte, falha de envio com rascunho preservado, voto/retirada, confirmação/reabertura/remoção sem trocar seleção, atualização de contagens e foco quando a ação desaparece; verificar também orçamento global invariável ao navegar e atualizado apenas por mudanças reais.
+- [X] T012 [US2] Acrescentar cenários em `e2e/itinerary.spec.ts` para criação com dia predefinido e outro dia válido, modo criação correto, fechar sem alterações sem pedir descarte, falha de envio com rascunho preservado, voto/retirada, confirmação/reabertura/remoção sem trocar seleção, atualização de contagens e foco quando a ação desaparece; verificar também orçamento global invariável ao navegar e atualizado apenas por mudanças reais.
 
 ### Implementação
 
-- [ ] T013 [US2] Adicionar `initialDay?: string` em `src/features/trips/components/activity-dialog.tsx` e `src/features/trips/components/activity-form.tsx`, exclusivo da criação e com fallback para `startDate`; usar a mesma data capturada nos defaults, dirty e input; preservar “`initialValues` continua exclusivo da edição” e a validação “horário `HH:mm` ou `null`”, sem introduzir um passeio fictício.
-- [ ] T014 [P] [US2] Ajustar `src/features/trips/components/itinerary.tsx` para capturar o dia ao abrir criação e selecionar dia salvo/`suggestions` somente após sucesso; manter seleção ao confirmar/reabrir/remover, anunciar a transferência e recuperar foco no título ativo se o controle desaparecer; conservar dados integrais no Apollo, handlers de voto, permissões e cálculos globais.
-- [ ] T015 [P] [US2] Ampliar `src/features/trips/components/activity-form.stories.tsx` com criação em dia diferente do início, ausência de dirty apenas por predefinição, cancelamento e falha; preservar histórias existentes de edição e validação.
-- [ ] T016 [US2] Adaptar `e2e/activity-dialog.spec.ts`, `e2e/trip-budget.spec.ts` e `e2e/trips.spec.ts` para selecionar dia/visualização antes de buscar sugestões e confirmados; preservar todas as verificações anteriores e acrescentar a comprovação de orçamento da viagem inteira quando faltante, sem esconder regressões em mocks permissivos.
-- [ ] T017 [US2] Executar os cenários de T012 e as regressões alteradas em T016, conferir persistência simulada após recarga e registrar resultados em `specs/005-roteiro-dia-horario/quickstart.md`; distinguir atualização do estado do mock de persistência no Supabase real.
+- [X] T013 [US2] Adicionar `initialDay?: string` em `src/features/trips/components/activity-dialog.tsx` e `src/features/trips/components/activity-form.tsx`, exclusivo da criação e com fallback para `startDate`; usar a mesma data capturada nos defaults, dirty e input; preservar “`initialValues` continua exclusivo da edição” e a validação “horário `HH:mm` ou `null`”, sem introduzir um passeio fictício.
+- [X] T014 [P] [US2] Ajustar `src/features/trips/components/itinerary.tsx` para capturar o dia ao abrir criação e selecionar dia salvo/`suggestions` somente após sucesso; manter seleção ao confirmar/reabrir/remover, anunciar a transferência e recuperar foco no título ativo se o controle desaparecer; conservar dados integrais no Apollo, handlers de voto, permissões e cálculos globais.
+- [X] T015 [P] [US2] Ampliar `src/features/trips/components/activity-form.stories.tsx` com criação em dia diferente do início, ausência de dirty apenas por predefinição, cancelamento e falha; preservar histórias existentes de edição e validação.
+- [X] T016 [US2] Adaptar `e2e/activity-dialog.spec.ts`, `e2e/trip-budget.spec.ts` e `e2e/trips.spec.ts` para selecionar dia/visualização antes de buscar sugestões e confirmados; preservar todas as verificações anteriores e acrescentar a comprovação de orçamento da viagem inteira quando faltante, sem esconder regressões em mocks permissivos.
+- [X] T017 [US2] Executar os cenários de T012 e as regressões alteradas em T016, conferir persistência simulada após recarga e registrar resultados em `specs/005-roteiro-dia-horario/quickstart.md`; distinguir atualização do estado do mock de persistência no Supabase real.
 
 **Marco**: sugestões e programação separadas sem perda dos fluxos de participação existentes.
 

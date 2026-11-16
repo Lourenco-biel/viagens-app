@@ -107,3 +107,5 @@ Atualizar `docs/mvp.md` apenas quando as regras de interface estiverem implement
 - Primeira execução US1: 8/10 E2E passaram. Dois cenários usavam um único Tab para sair do input de data, mas o navegador ainda navegava seus segmentos internos; teste ajustado para transferir foco explicitamente e verificar a validação de blur.
 - Homologação Supabase e publicação ainda não executadas para 005.
 - T011: após corrigir a saída de foco do input, os dois cenários de seleção e troca de viagem passaram em desktop/mobile (4 testes). Somados aos 8 já aprovados, os 12 cenários únicos de US1 passaram.
+- T012–T017: criação inicialmente falhou pela data inicial incorreta. Após implementação, os 4 testes de criação/falha passaram em desktop/mobile. Voto, confirmação, reabertura, remoção e orçamento global mantêm o fluxo; 14 cenários únicos passaram, incluindo os 6 de modal existentes. Persistência aferida apenas no mock.
+- Uma execução concorrente acidental do runner interrompeu a coleta de um trace; a execução sequencial seguinte passou nos 8 cenários de modal/orçamento. Não houve falha funcional nesse caso.

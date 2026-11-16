@@ -30,8 +30,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Inicial: Story = {};
+export const DiaSelecionado: Story = {
+  args: { initialDay: "2026-12-12", onCancelAction: () => {} },
+};
 export const ErroAoSalvar: Story = {
   args: {
+    initialDay: "2026-12-12",
     onSaveAction: async () => {
       throw new Error("offline");
     },

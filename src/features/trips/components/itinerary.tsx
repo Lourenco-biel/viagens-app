@@ -39,7 +39,7 @@ export function Itinerary({
   const [confirm] = useMutation(SET_ACTIVITY_STATUS);
   const [vote] = useMutation(VOTE_ACTIVITY);
   const [update] = useMutation(UPDATE_ACTIVITY);
-  const [editor, setEditor] = useState<{ activity?: Activity } | null>(null);
+  const [editor, setEditor] = useState<{ activity?: Activity; initialDay?: string } | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -52,11 +52,13 @@ export function Itinerary({
   const suggestions = activitiesForDay(trip.activities, day, "suggestions");
   const activities = view === "program" ? program : suggestions;
 
-  async function run(action: () => Promise<unknown>) {
+  async function run(action: () => Promise<unknown>, successMessage?: string) {
     setPending(true);
     setError("");
+    setMessage("");
     try {
       await action();
+      if (successMessage) setMessage(successMessage);
     } catch (error) {
       setError(errorMessage(error));
     } finally {
@@ -65,7 +67,7 @@ export function Itinerary({
   }
 
   function openEditor(activity?: Activity) {
-    setEditor({ activity: activity && { ...activity } });
+    setEditor({ activity: activity && { ...activity }, initialDay: day });
     setMessage("");
     setError("");
   }
@@ -118,9 +120,14 @@ export function Itinerary({
         onEdit={openEditor}
         onVote={(a) => run(() => vote({ variables: { id: a.id, voted: !a.votedByMe } }))}
         onConfirm={(a) =>
-          run(() => confirm({ variables: { id: a.id, confirmed: a.status !== "confirmed" } }))
+          run(
+            () => confirm({ variables: { id: a.id, confirmed: a.status !== "confirmed" } }),
+            a.status === "confirmed"
+              ? "Passeio movido para Sugestões."
+              : "Passeio movido para Programação.",
+          )
         }
-        onRemove={(a) => run(() => remove({ variables: { id: a.id } }))}
+        onRemove={(a) => run(() => remove({ variables: { id: a.id } }), "Passeio removido.")}
       />
       {editor && (
         <ActivityDialog
@@ -128,6 +135,7 @@ export function Itinerary({
           currentActivity={trip.activities.find((a) => a.id === editing?.id)}
           startDate={trip.startDate}
           endDate={trip.endDate}
+          initialDay={editor.initialDay}
           onCloseAction={() => setEditor(null)}
           onReloadAction={
             editing &&
@@ -162,6 +170,8 @@ export function Itinerary({
               );
             } else {
               await add({ variables: { tripId: trip.id, input } });
+              setSelectedDay(input.day);
+              setView("suggestions");
               setMessage("Passeio adicionado às sugestões.");
             }
             setEditor(null);

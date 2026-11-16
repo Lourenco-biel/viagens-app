@@ -31,9 +31,84 @@ const dailyTrip = {
   ],
 };
 const program = (page: Parameters<typeof mockApi>[0]) =>
-  page.getByRole("button", { name: /^Programação \(/ });
+  page.getByRole("button", { name: /^Programação \(/, includeHidden: true });
 const suggestions = (page: Parameters<typeof mockApi>[0]) =>
-  page.getByRole("button", { name: /^Sugestões \(/ });
+  page.getByRole("button", { name: /^Sugestões \(/, includeHidden: true });
+
+test("criação usa o dia selecionado e confirma sem trocar a visualização", async ({ page }) => {
+  await mockApi(page, [dailyTrip]);
+  await page.goto(`/viagens/${tripId}`);
+  await page.getByLabel("Dia do roteiro", { exact: true }).fill("2026-12-11");
+  await page.getByRole("button", { name: "Sugerir passeio" }).click();
+  const modal = page.getByRole("dialog", { name: "Sugerir passeio", exact: true });
+  await expect(modal.getByLabel("Dia", { exact: true })).toHaveValue("2026-12-11");
+  let discardRequests = 0;
+  page.on("dialog", async (dialog) => {
+    discardRequests++;
+    await dialog.accept();
+  });
+  await modal.getByRole("button", { name: "Cancelar", exact: true }).click();
+  expect(discardRequests).toBe(0);
+  for (const title of ["Primeiro novo", "Segundo novo"]) {
+    await page.getByRole("button", { name: "Sugerir passeio" }).click();
+    await modal.getByLabel("Nome do passeio").fill(title);
+    await modal.getByLabel("Dia", { exact: true }).fill("2026-12-12");
+    await modal.getByRole("button", { name: "Adicionar sugestão" }).click();
+    await expect(modal).toHaveCount(0);
+  }
+  await expect(page.getByLabel("Dia do roteiro", { exact: true })).toHaveValue("2026-12-12");
+  await expect(suggestions(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("article")).toHaveCount(2);
+  const card = page.locator("article").filter({ hasText: "Primeiro novo" });
+  await card.getByRole("button", { name: "Votar", exact: true }).click();
+  await card.getByRole("button", { name: "Retirar voto", exact: true }).click();
+  await card.getByRole("button", { name: "Confirmar passeio", exact: true }).click();
+  await expect(card).toHaveCount(0);
+  await expect(suggestions(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: /Sugestões.*Dia 3/ })).toBeFocused();
+  await expect(program(page)).toHaveText("Programação (1)");
+  await program(page).click();
+  await card.getByRole("button", { name: "Reabrir votação" }).click();
+  await expect(card).toHaveCount(0);
+  await expect(program(page)).toHaveAttribute("aria-pressed", "true");
+  await suggestions(page).click();
+  await card.getByRole("button", { name: "Remover passeio" }).click();
+  await card.getByRole("button", { name: "Confirmar", exact: true }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Sugestões.*Dia 3/ })).toBeFocused();
+  await page.reload();
+  await page.getByLabel("Dia do roteiro", { exact: true }).fill("2026-12-12");
+  await suggestions(page).click();
+  await expect(page.locator("article h4")).toHaveText(["Segundo novo"]);
+});
+
+test("falha ao sugerir mantém rascunho, data e visualização até nova tentativa", async ({
+  page,
+}) => {
+  await mockApi(page, [dailyTrip]);
+  let fail = true;
+  await page.route("**/api/graphql", async (route) => {
+    if (fail && route.request().postDataJSON().operationName === "AddActivity") {
+      fail = false;
+      await route.abort();
+    } else await route.fallback();
+  });
+  await page.goto(`/viagens/${tripId}`);
+  await page.getByLabel("Dia do roteiro", { exact: true }).fill("2026-12-11");
+  await page.getByRole("button", { name: "Sugerir passeio" }).click();
+  const modal = page.getByRole("dialog", { name: "Sugerir passeio", exact: true });
+  await modal.getByLabel("Nome do passeio").fill("Passeio após falha");
+  await modal.getByLabel("Dia", { exact: true }).fill("2026-12-12");
+  await modal.getByRole("button", { name: "Adicionar sugestão" }).click();
+  await expect(modal.getByRole("alert")).toBeVisible();
+  await expect(modal.getByLabel("Nome do passeio")).toHaveValue("Passeio após falha");
+  await expect(page.getByLabel("Dia do roteiro", { exact: true })).toHaveValue("2026-12-11");
+  await expect(program(page)).toHaveAttribute("aria-pressed", "true");
+  await modal.getByRole("button", { name: "Adicionar sugestão" }).click();
+  await expect(modal).toHaveCount(0);
+  await expect(page.getByLabel("Dia do roteiro", { exact: true })).toHaveValue("2026-12-12");
+  await expect(suggestions(page)).toHaveAttribute("aria-pressed", "true");
+});
 
 test("consulta dias, ordena horários e mantém orçamento global sem novas consultas", async ({
   page,
