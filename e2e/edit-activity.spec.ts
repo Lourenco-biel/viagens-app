@@ -16,12 +16,14 @@ const suggestion: Activity = {
   version: 1,
 };
 
-test("passeio removido não apaga o rascunho e o fechamento retorna para sugerir", async ({
+test("passeio removido não apaga o rascunho e o fechamento retorna ao título ativo", async ({
   page,
 }) => {
   await page.clock.install();
   await mockApi(page, [{ ...initialTrip, activities: [{ ...suggestion, votes: 0 }] }]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await page.getByRole("button", { name: "Editar passeio" }).click();
   const modal = page.getByRole("dialog", { name: "Editar passeio", exact: true });
   await modal.getByLabel("Nome do passeio").fill("Meu rascunho");
@@ -49,7 +51,7 @@ test("passeio removido não apaga o rascunho e o fechamento retorna para sugerir
   await expect(modal.getByLabel("Nome do passeio")).toHaveValue("Meu rascunho");
   page.once("dialog", (dialog) => dialog.accept());
   await modal.getByRole("button", { name: "Cancelar", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Sugerir passeio" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: /Sugestões.*Dia 2/ })).toBeFocused();
 });
 
 test("edita confirmado, reinicia votos e atualiza dia, custo e foco", async ({
@@ -57,6 +59,7 @@ test("edita confirmado, reinicia votos e atualiza dia, custo e foco", async ({
 }, testInfo) => {
   await mockApi(page, [{ ...initialTrip, activities: [{ ...suggestion, status: "confirmed" }] }]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
   await page.getByRole("button", { name: "Editar passeio" }).click();
   const form = page.getByRole("form", { name: "Editar passeio" });
   await expect(form.getByLabel("Nome do passeio")).toBeFocused();
@@ -71,18 +74,25 @@ test("edita confirmado, reinicia votos e atualiza dia, custo e foco", async ({
   page.once("dialog", (dialog) => dialog.accept());
   await form.getByRole("button", { name: "Salvar alterações" }).click();
   await expect(form).toHaveCount(0);
+  await expect(page.getByLabel("Dia do roteiro")).toHaveValue("2026-12-12");
+  await expect(page.getByRole("button", { name: /^Sugestões/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   const card = page.getByRole("article");
   await expect(card.getByRole("heading")).toHaveText("Museu atualizado");
   await expect(card.getByText("0 votos")).toBeVisible();
   await expect(card.getByText("Em votação", { exact: true })).toBeVisible();
-  await expect(card.getByText("Horário a combinar")).toBeVisible();
+  await expect(card.getByText("Horário a definir", { exact: true })).toBeVisible();
   await expect(card.getByRole("button", { name: "Editar passeio" })).toBeFocused();
   await expect(page.getByText("Passeios confirmados · por pessoa").locator("..")).toContainText(
     "0,00",
   );
   await page.reload();
+  await page.getByLabel("Dia do roteiro").fill("2026-12-12");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await expect(page.getByRole("heading", { name: "Museu atualizado" })).toBeVisible();
-  await expect(page.locator('time[datetime="2026-12-12"]')).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Sugestões.*Dia 3.*12 de dez/ })).toBeVisible();
 });
 
 test("não altera votos em salvamento sem mudanças e permite cancelar correções", async ({
@@ -90,6 +100,8 @@ test("não altera votos em salvamento sem mudanças e permite cancelar correçõ
 }) => {
   await mockApi(page, [{ ...initialTrip, activities: [suggestion] }]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await page.getByRole("button", { name: "Editar passeio" }).click();
   const form = page.getByRole("form", { name: "Editar passeio" });
   await form.getByRole("button", { name: "Salvar alterações" }).click();
@@ -106,6 +118,8 @@ test("não altera votos em salvamento sem mudanças e permite cancelar correçõ
 test("valida campos e conserva o rascunho após erro de rede", async ({ page }) => {
   await mockApi(page, [{ ...initialTrip, activities: [{ ...suggestion, votes: 0 }] }]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await page.getByRole("button", { name: "Editar passeio" }).click();
   const form = page.getByRole("form", { name: "Editar passeio" });
   await form.getByLabel("Dia", { exact: true }).fill("2026-12-20");
@@ -129,6 +143,8 @@ test("valida campos e conserva o rascunho após erro de rede", async ({ page }) 
 test("conflito preserva o rascunho até recarregar explicitamente", async ({ page }) => {
   await mockApi(page, [{ ...initialTrip, activities: [{ ...suggestion, votes: 0 }] }]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await page.getByRole("button", { name: "Editar passeio" }).click();
   const form = page.getByRole("form", { name: "Editar passeio" });
   await form.getByLabel("Nome do passeio").fill("Meu rascunho");
@@ -183,6 +199,12 @@ test("participante só edita a própria sugestão em votação", async ({ page }
     },
   ]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await expect(
+    page.getByRole("heading", { name: "Passeio confirmado", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Editar passeio" })).toHaveCount(0);
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await expect(page.getByRole("button", { name: "Editar passeio" })).toHaveCount(1);
   await page.getByRole("button", { name: "Editar passeio" }).click();
   await expect(
@@ -201,6 +223,8 @@ test("polling atualiza o card sem substituir o texto em edição", async ({ page
   await page.clock.install();
   await mockApi(page, [{ ...initialTrip, activities: [suggestion] }]);
   await page.goto("/viagens/" + tripId);
+  await page.getByLabel("Dia do roteiro").fill("2026-12-11");
+  await page.getByRole("button", { name: /^Sugestões/ }).click();
   await page.getByRole("button", { name: "Editar passeio" }).click();
   const form = page.getByRole("form", { name: "Editar passeio" });
   await form.getByLabel("Nome do passeio").fill("Rascunho local");
@@ -215,9 +239,15 @@ test("polling atualiza o card sem substituir o texto em edição", async ({ page
   await page.clock.fastForward(31000);
   await expect(
     page.getByRole("heading", { name: "Atualizado pelo grupo", includeHidden: true }),
-  ).toBeVisible();
+  ).toHaveCount(0);
+  await expect(page.getByLabel("Dia do roteiro")).toHaveValue("2026-12-11");
   await expect(form.getByLabel("Nome do passeio")).toHaveValue("Rascunho local");
   page.once("dialog", (dialog) => dialog.accept());
   await form.getByRole("button", { name: "Salvar alterações" }).click();
   await expect(form.getByRole("alert")).toContainText("Este passeio mudou");
+  page.once("dialog", (dialog) => dialog.accept());
+  await form.getByRole("button", { name: "Cancelar", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /Sugestões.*Dia 2/ })).toBeFocused();
+  await page.getByLabel("Dia do roteiro").fill("2026-12-12");
+  await expect(page.getByRole("heading", { name: "Atualizado pelo grupo" })).toBeVisible();
 });

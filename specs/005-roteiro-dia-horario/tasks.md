@@ -3,7 +3,7 @@
 **Criadas em**: 2026-11-13
 **Atualizadas em**: 2026-11-16 — implementação em andamento; dependência de foco I1 preservada.
 **Branch**: `codex/005-roteiro-dia-horario`
-**Status**: 17/27 tarefas executadas. Implementação autorizada por Gabriel em 2026-11-16; validações em andamento.
+**Status**: 23/27 tarefas executadas. Implementação autorizada por Gabriel em 2026-11-16; validações em andamento.
 
 **Entradas**: [spec](spec.md), [plano](plan.md), [pesquisa](research.md), [dados](data-model.md), [interface](contracts/interface.md), [GraphQL](contracts/graphql.md) e [validação](quickstart.md).
 
@@ -76,15 +76,15 @@
 
 ### Testes
 
-- [ ] T018 [US3] Ampliar `e2e/edit-activity.spec.ts` e `e2e/itinerary.spec.ts` com edição para outro dia, limpeza do horário, no-op, rejeição de data inválida, organizador/autor/outro participante, perda de acesso, passeio removido, erro de rede, conflito, carregamento explícito da versão atual e polling com modal aberto; incluir mudança permitida do período, preservação do dia válido e reset do inválido, sem apagar rascunhos.
+- [X] T018 [US3] Ampliar `e2e/edit-activity.spec.ts` e `e2e/itinerary.spec.ts` com edição para outro dia, limpeza do horário, no-op, rejeição de data inválida, organizador/autor/outro participante, perda de acesso, passeio removido, erro de rede, conflito, carregamento explícito da versão atual e polling com modal aberto; incluir mudança permitida do período, preservação do dia válido e reset do inválido, sem apagar rascunhos.
 
 ### Implementação
 
-- [ ] T019 [US3] Ajustar o fluxo de edição em `src/features/trips/components/itinerary.tsx`: manter snapshot e `expectedVersion`, usar `sameActivityValues` para distinguir no-op, selecionar dia salvo/`suggestions` apenas após edição efetiva bem-sucedida e nunca substituir o formulário pelo passeio vivo recebido em polling; preparar o destino de foco que resolve o título da visualização ativa após a nova seleção renderizar, para integração em T020; preservar validações/transações atuais e não repetir gravações automaticamente após falha ambígua.
-- [ ] T020 [US3] Após T019, ajustar o retorno de foco em `src/features/trips/components/activity-dialog.tsx` e conectar o destino preparado pelo orquestrador em `src/features/trips/components/itinerary.tsx`: origem se montada/habilitada, senão título da visualização ativa; manter compatibilidade com outros consumidores, confirmação de impacto/descarte, carregamento explícito e bloqueio de fechamento durante envio, sem substituir o snapshot.
-- [ ] T021 [P] [US3] Ampliar `src/features/trips/components/activity-dialog.stories.tsx` para edição em outro dia, origem removida e fallback de foco, preservando estados de falha, envio e conflito; não apresentar a story como prova de integração com mutations.
-- [ ] T022 [P] [US3] Ajustar expectativas de foco em `e2e/activity-dialog.spec.ts` e `e2e/edit-activity.spec.ts` e completar em `e2e/itinerary.spec.ts` os casos de card focado removido por atualização, foco mantido quando outro controle está ativo, descartes e ausência de dados reaparecendo após acesso negado; preservar a cobertura antiga com o novo contrato de interface.
-- [ ] T023 [US3] Executar os cenários de edição, conflito, polling e foco das tarefas T018/T022 e registrar resultados em `specs/005-roteiro-dia-horario/quickstart.md`, comprovando reabertura e remoção do custo confirmado após edição, restauração após reconfirmação e no-op sem efeitos.
+- [X] T019 [US3] Ajustar o fluxo de edição em `src/features/trips/components/itinerary.tsx`: manter snapshot e `expectedVersion`, usar `sameActivityValues` para distinguir no-op, selecionar dia salvo/`suggestions` apenas após edição efetiva bem-sucedida e nunca substituir o formulário pelo passeio vivo recebido em polling; preparar o destino de foco que resolve o título da visualização ativa após a nova seleção renderizar, para integração em T020; preservar validações/transações atuais e não repetir gravações automaticamente após falha ambígua.
+- [X] T020 [US3] Após T019, ajustar o retorno de foco em `src/features/trips/components/activity-dialog.tsx` e conectar o destino preparado pelo orquestrador em `src/features/trips/components/itinerary.tsx`: origem se montada/habilitada, senão título da visualização ativa; manter compatibilidade com outros consumidores, confirmação de impacto/descarte, carregamento explícito e bloqueio de fechamento durante envio, sem substituir o snapshot.
+- [X] T021 [P] [US3] Ampliar `src/features/trips/components/activity-dialog.stories.tsx` para edição em outro dia, origem removida e fallback de foco, preservando estados de falha, envio e conflito; não apresentar a story como prova de integração com mutations.
+- [X] T022 [P] [US3] Ajustar expectativas de foco em `e2e/activity-dialog.spec.ts` e `e2e/edit-activity.spec.ts` e completar em `e2e/itinerary.spec.ts` os casos de card focado removido por atualização, foco mantido quando outro controle está ativo, descartes e ausência de dados reaparecendo após acesso negado; preservar a cobertura antiga com o novo contrato de interface.
+- [X] T023 [US3] Executar os cenários de edição, conflito, polling e foco das tarefas T018/T022 e registrar resultados em `specs/005-roteiro-dia-horario/quickstart.md`, comprovando reabertura e remoção do custo confirmado após edição, restauração após reconfirmação e no-op sem efeitos.
 
 **Marco**: três histórias integradas e verificáveis localmente; ainda depende da validação final e homologação.
 

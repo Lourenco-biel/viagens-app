@@ -20,6 +20,7 @@ export function ActivityDialog({
   startDate,
   endDate,
   initialDay,
+  fallbackFocus,
   onSaveAction,
   onReloadAction,
   onCloseAction,
@@ -29,6 +30,7 @@ export function ActivityDialog({
   startDate: string;
   endDate: string;
   initialDay?: string;
+  fallbackFocus?: () => HTMLElement | null;
   onSaveAction: (input: ActivityInput) => Promise<void>;
   onReloadAction?: () => Promise<void>;
   onCloseAction: () => void;
@@ -59,10 +61,19 @@ export function ActivityDialog({
         showCloseButton={false}
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain sm:max-w-[640px]"
         initialFocus={() => content.current?.querySelector("input") ?? true}
-        finalFocus={() =>
-          document.getElementById(activity ? "edit-activity-" + activity.id : "suggest-activity") ??
-          document.getElementById("suggest-activity")
-        }
+        finalFocus={() => {
+          queueMicrotask(() => {
+            const origin = document.getElementById(
+              activity ? "edit-activity-" + activity.id : "suggest-activity",
+            );
+            const target =
+              origin && !origin.matches(":disabled, [aria-disabled='true']")
+                ? origin
+                : (fallbackFocus?.() ?? document.getElementById("suggest-activity"));
+            target?.focus({ preventScroll: true });
+          });
+          return false;
+        }}
       >
         <DialogHeader className="pr-10">
           <DialogTitle className="text-xl font-semibold">{title}</DialogTitle>

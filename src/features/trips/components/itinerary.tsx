@@ -72,6 +72,10 @@ export function Itinerary({
     setError("");
   }
 
+  function focusDestination() {
+    return document.getElementById("itinerary-day-heading");
+  }
+
   return (
     <section aria-labelledby="roteiro-heading" className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -136,6 +140,7 @@ export function Itinerary({
           startDate={trip.startDate}
           endDate={trip.endDate}
           initialDay={editor.initialDay}
+          fallbackFocus={focusDestination}
           onCloseAction={() => setEditor(null)}
           onReloadAction={
             editing &&
@@ -163,6 +168,10 @@ export function Itinerary({
               await update({
                 variables: { id: editing.id, input, expectedVersion: editing.version },
               });
+              if (!sameActivityValues(editing, input)) {
+                setSelectedDay(input.day);
+                setView("suggestions");
+              }
               setMessage(
                 sameActivityValues(editing, input)
                   ? "Nenhuma alteração para salvar."
